@@ -180,3 +180,13 @@
 {"polled_at": "2026-11-28T20:55:30+09:00", "observations": [], "errors": []}
 {"polled_at": "2026-11-28T21:00:30+09:00", "observations": [], "errors": []}
 {"polled_at": "2026-11-28T21:05:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-11-28T21:10:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-11-28T21:15:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 11.366666666666667, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-11-28T21:20:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 5.366666666666666, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-11-28T21:25:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-11-28T21:30:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-11-28T21:35:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-11-28T21:40:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 23.65, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-11-28T21:45:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 18.9, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-11-28T21:50:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 13.416666666666666, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-11-28T21:55:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 7.95, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
