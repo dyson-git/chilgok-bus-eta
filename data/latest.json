@@ -1,12 +1,18 @@
 {
   "hakmyeong": {
-    "polled_at": "2026-11-30T09:00:30+09:00",
+    "polled_at": "2026-11-30T09:30:31+09:00",
     "observations": [],
     "errors": []
   },
   "dongmyeong": {
-    "polled_at": "2026-11-30T09:00:30+09:00",
-    "observations": [],
+    "polled_at": "2026-11-30T09:30:31+09:00",
+    "observations": [
+      {
+        "routeid": "GMB88510",
+        "routeno": "885",
+        "eta_min": 33.016666666666666
+      }
+    ],
     "errors": []
   }
 }
