@@ -134,7 +134,7 @@
       "min_time": "18:55",
       "max_time": "19:06",
       "avg_time": "19:01",
-      "sample_count": 27
+      "sample_count": 28
     },
     {
       "routeno": "급행9-3",
@@ -142,7 +142,7 @@
       "min_time": "19:23",
       "max_time": "19:28",
       "avg_time": "19:25",
-      "sample_count": 11
+      "sample_count": 12
     },
     {
       "routeno": "300",
@@ -352,7 +352,7 @@
       "min_time": "18:23",
       "max_time": "18:38",
       "avg_time": "18:27",
-      "sample_count": 7
+      "sample_count": 8
     },
     {
       "routeno": "급행9-3",
