@@ -78,15 +78,15 @@
       "min_time": "13:24",
       "max_time": "13:29",
       "avg_time": "13:26",
-      "sample_count": 9
+      "sample_count": 10
     },
     {
       "routeno": "칠곡3",
       "slot_index": 5,
       "min_time": "13:41",
       "max_time": "13:51",
-      "avg_time": "13:46",
-      "sample_count": 27
+      "avg_time": "13:47",
+      "sample_count": 28
     },
     {
       "routeno": "칠곡3",
