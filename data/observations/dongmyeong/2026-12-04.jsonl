@@ -24,3 +24,15 @@
 {"polled_at": "2026-12-04T07:55:30+09:00", "observations": [], "errors": [{"city_code": "37390", "node_id": "CGB2479", "error": "unknown"}, {"city_code": "37050", "node_id": "GMB2479", "error": "unknown"}, {"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
 {"polled_at": "2026-12-04T08:00:30+09:00", "observations": [{"routeid": "DGB4090003001", "routeno": "칠곡3", "eta_min": 3.716666666666667, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
 {"polled_at": "2026-12-04T08:05:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T08:10:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T08:15:30+09:00", "observations": [], "errors": [{"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
+{"polled_at": "2026-12-04T08:20:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T08:25:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T08:30:30+09:00", "observations": [], "errors": [{"city_code": "37390", "node_id": "CGB2479", "error": "unknown"}, {"city_code": "37050", "node_id": "GMB2479", "error": "unknown"}, {"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
+{"polled_at": "2026-12-04T08:35:31+09:00", "observations": [], "errors": [{"city_code": "37390", "node_id": "CGB2479", "error": "unknown"}, {"city_code": "37050", "node_id": "GMB2479", "error": "unknown"}, {"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
+{"polled_at": "2026-12-04T08:40:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T08:45:30+09:00", "observations": [], "errors": [{"city_code": "37390", "node_id": "CGB2479", "error": "unknown"}, {"city_code": "37050", "node_id": "GMB2479", "error": "unknown"}, {"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
+{"polled_at": "2026-12-04T08:50:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T08:55:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T09:00:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-04T09:05:30+09:00", "observations": [], "errors": []}
