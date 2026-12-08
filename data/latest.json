@@ -1,12 +1,18 @@
 {
   "hakmyeong": {
-    "polled_at": "2026-12-08T13:05:31+09:00",
+    "polled_at": "2026-12-08T14:05:30+09:00",
     "observations": [],
     "errors": []
   },
   "dongmyeong": {
-    "polled_at": "2026-12-08T13:05:31+09:00",
+    "polled_at": "2026-12-08T14:05:30+09:00",
     "observations": [],
-    "errors": []
+    "errors": [
+      {
+        "city_code": "37100",
+        "node_id": "GYB369001900",
+        "error": "The operation was aborted due to timeout"
+      }
+    ]
   }
 }
