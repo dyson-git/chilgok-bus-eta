@@ -12,9 +12,9 @@
       "routeno": "급행9-3",
       "slot_index": 1,
       "min_time": "07:23",
-      "max_time": "07:25",
+      "max_time": "07:26",
       "avg_time": "07:24",
-      "sample_count": 12
+      "sample_count": 13
     },
     {
       "routeno": "칠곡3",
@@ -224,7 +224,7 @@
       "min_time": "07:56",
       "max_time": "08:11",
       "avg_time": "08:01",
-      "sample_count": 17
+      "sample_count": 18
     },
     {
       "routeno": "칠곡3",
