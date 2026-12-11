@@ -239,8 +239,8 @@
       "slot_index": 2,
       "min_time": "09:53",
       "max_time": "09:58",
-      "avg_time": "09:54",
-      "sample_count": 5
+      "avg_time": "09:55",
+      "sample_count": 6
     },
     {
       "routeno": "급행9-3",
@@ -264,7 +264,7 @@
       "min_time": "11:59",
       "max_time": "12:07",
       "avg_time": "12:03",
-      "sample_count": 22
+      "sample_count": 23
     },
     {
       "routeno": "885",
