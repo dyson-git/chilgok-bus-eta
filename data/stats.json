@@ -94,7 +94,7 @@
       "min_time": "15:00",
       "max_time": "15:10",
       "avg_time": "15:05",
-      "sample_count": 24
+      "sample_count": 25
     },
     {
       "routeno": "급행9-3",
@@ -102,7 +102,7 @@
       "min_time": "15:23",
       "max_time": "15:26",
       "avg_time": "15:25",
-      "sample_count": 11
+      "sample_count": 12
     },
     {
       "routeno": "300",
@@ -280,7 +280,7 @@
       "min_time": "14:01",
       "max_time": "14:07",
       "avg_time": "14:03",
-      "sample_count": 17
+      "sample_count": 18
     },
     {
       "routeno": "300",
@@ -296,7 +296,7 @@
       "min_time": "14:57",
       "max_time": "15:05",
       "avg_time": "15:02",
-      "sample_count": 22
+      "sample_count": 23
     },
     {
       "routeno": "급행9-3",
