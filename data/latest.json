@@ -1,22 +1,17 @@
 {
   "hakmyeong": {
-    "polled_at": "2026-12-11T19:05:30+09:00",
+    "polled_at": "2026-12-11T20:05:30+09:00",
     "observations": [
       {
-        "routeid": "DGB1000009300",
-        "routeno": "급행9-3",
-        "eta_min": 21.816666666666666
+        "routeid": "DGB4090003011",
+        "routeno": "칠곡3",
+        "eta_min": 3.033333333333333
       }
     ],
     "errors": [
       {
-        "city_code": "37050",
-        "node_id": "GMB2141",
-        "error": "The operation was aborted due to timeout"
-      },
-      {
-        "city_code": "37050",
-        "node_id": "GMB4871",
+        "city_code": "37390",
+        "node_id": "CGB2141",
         "error": "The operation was aborted due to timeout"
       },
       {
@@ -27,7 +22,7 @@
     ]
   },
   "dongmyeong": {
-    "polled_at": "2026-12-11T19:05:30+09:00",
+    "polled_at": "2026-12-11T20:05:30+09:00",
     "observations": [],
     "errors": [
       {
@@ -38,7 +33,7 @@
       {
         "city_code": "37050",
         "node_id": "GMB2479",
-        "error": "unknown"
+        "error": "The operation was aborted due to timeout"
       },
       {
         "city_code": "37100",
