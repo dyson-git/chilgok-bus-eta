@@ -1,18 +1,18 @@
 {
   "hakmyeong": {
-    "polled_at": "2026-12-12T18:05:30+09:00",
-    "observations": [],
+    "polled_at": "2026-12-12T19:05:30+09:00",
+    "observations": [
+      {
+        "routeid": "DGB1000009300",
+        "routeno": "급행9-3",
+        "eta_min": 23.183333333333334
+      }
+    ],
     "errors": []
   },
   "dongmyeong": {
-    "polled_at": "2026-12-12T18:05:30+09:00",
-    "observations": [
-      {
-        "routeid": "GMB88510",
-        "routeno": "885",
-        "eta_min": 40.766666666666666
-      }
-    ],
+    "polled_at": "2026-12-12T19:05:30+09:00",
+    "observations": [],
     "errors": [
       {
         "city_code": "37100",
