@@ -168,3 +168,15 @@
 {"polled_at": "2026-12-13T19:55:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 8.2, "city_code": "22", "node_id": "DGB7181001900", "toward": true}, {"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 13.383333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
 {"polled_at": "2026-12-13T20:00:30+09:00", "observations": [], "errors": [{"city_code": "37390", "node_id": "CGB2479", "error": "unknown"}, {"city_code": "37050", "node_id": "GMB2479", "error": "unknown"}, {"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
 {"polled_at": "2026-12-13T20:05:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 2.3, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-13T20:10:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-13T20:15:30+09:00", "observations": [{"routeid": "GMB88510", "routeno": "885", "eta_min": 42.93333333333333, "city_code": "37050", "node_id": "GMB2479", "toward": true}], "errors": []}
+{"polled_at": "2026-12-13T20:20:31+09:00", "observations": [{"routeid": "GMB88510", "routeno": "885", "eta_min": 35.56666666666667, "city_code": "37050", "node_id": "GMB2479", "toward": true}], "errors": [{"city_code": "22", "node_id": "DGB7181001900", "error": "The operation was aborted due to timeout"}]}
+{"polled_at": "2026-12-13T20:25:30+09:00", "observations": [{"routeid": "GMB88510", "routeno": "885", "eta_min": 29.25, "city_code": "37050", "node_id": "GMB2479", "toward": true}], "errors": []}
+{"polled_at": "2026-12-13T20:30:30+09:00", "observations": [{"routeid": "GMB88510", "routeno": "885", "eta_min": 25.533333333333335, "city_code": "37050", "node_id": "GMB2479", "toward": true}], "errors": []}
+{"polled_at": "2026-12-13T20:35:30+09:00", "observations": [{"routeid": "GMB88510", "routeno": "885", "eta_min": 21.216666666666665, "city_code": "37050", "node_id": "GMB2479", "toward": true}], "errors": []}
+{"polled_at": "2026-12-13T20:40:30+09:00", "observations": [{"routeid": "GMB88510", "routeno": "885", "eta_min": 21.216666666666665, "city_code": "37050", "node_id": "GMB2479", "toward": true}], "errors": []}
+{"polled_at": "2026-12-13T20:45:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-13T20:50:30+09:00", "observations": [], "errors": [{"city_code": "37390", "node_id": "CGB2479", "error": "unknown"}, {"city_code": "37050", "node_id": "GMB2479", "error": "unknown"}, {"city_code": "37100", "node_id": "GYB369001900", "error": "unknown"}, {"city_code": "22", "node_id": "DGB7181001900", "error": "unknown"}]}
+{"polled_at": "2026-12-13T20:55:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-13T21:00:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-13T21:05:30+09:00", "observations": [], "errors": []}
