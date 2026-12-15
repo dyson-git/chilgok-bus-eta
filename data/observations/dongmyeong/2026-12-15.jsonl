@@ -177,3 +177,15 @@
 {"polled_at": "2026-12-15T20:40:30+09:00", "observations": [], "errors": []}
 {"polled_at": "2026-12-15T20:45:31+09:00", "observations": [], "errors": []}
 {"polled_at": "2026-12-15T20:50:31+09:00", "observations": [], "errors": [{"city_code": "37050", "node_id": "GMB2479", "error": "The operation was aborted due to timeout"}]}
+{"polled_at": "2026-12-15T20:55:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-15T21:00:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-15T21:05:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-15T21:10:31+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 13.716666666666667, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-15T21:15:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 8.133333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-15T21:20:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 3.283333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-15T21:25:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-15T21:30:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-15T21:35:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 26.333333333333332, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-15T21:40:31+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 22.516666666666666, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-15T21:45:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 16.716666666666665, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-15T21:50:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 12.316666666666666, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
