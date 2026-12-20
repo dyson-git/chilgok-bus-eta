@@ -3283,6 +3283,21 @@
         "arrival_time": "2026-12-20T15:02:47+09:00",
         "routeid": "DGB4090003011",
         "routeno": "칠곡3"
+      },
+      {
+        "arrival_time": "2026-12-20T19:00:49+09:00",
+        "routeid": "DGB4090003011",
+        "routeno": "칠곡3"
+      },
+      {
+        "arrival_time": "2026-12-20T20:13:06+09:00",
+        "routeid": "DGB4090003011",
+        "routeno": "칠곡3"
+      },
+      {
+        "arrival_time": "2026-12-20T21:31:27+09:00",
+        "routeid": "DGB4090003015",
+        "routeno": "칠곡3"
       }
     ]
   },
@@ -6560,13 +6575,13 @@
       },
       {
         "arrival_time": "2026-12-16T20:07:23+09:00",
-        "routeid": "DGB4090003011",
-        "routeno": "칠곡3"
+        "routeid": "DGB1000009300",
+        "routeno": "급행9-3"
       },
       {
         "arrival_time": "2026-12-16T20:07:23+09:00",
-        "routeid": "DGB1000009300",
-        "routeno": "급행9-3"
+        "routeid": "DGB4090003011",
+        "routeno": "칠곡3"
       },
       {
         "arrival_time": "2026-12-16T21:27:15+09:00",
@@ -6735,6 +6750,26 @@
         "arrival_time": "2026-12-20T14:02:14+09:00",
         "routeid": "DGB1000009300",
         "routeno": "급행9-3"
+      },
+      {
+        "arrival_time": "2026-12-20T16:00:14+09:00",
+        "routeid": "DGB1000009300",
+        "routeno": "급행9-3"
+      },
+      {
+        "arrival_time": "2026-12-20T16:11:07+09:00",
+        "routeid": "DGB4090003011",
+        "routeno": "칠곡3"
+      },
+      {
+        "arrival_time": "2026-12-20T20:02:09+09:00",
+        "routeid": "DGB1000009300",
+        "routeno": "급행9-3"
+      },
+      {
+        "arrival_time": "2026-12-20T21:23:27+09:00",
+        "routeid": "DGB4090003011",
+        "routeno": "칠곡3"
       }
     ]
   }

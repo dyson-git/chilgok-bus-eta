@@ -118,7 +118,7 @@
       "min_time": "18:55",
       "max_time": "19:05",
       "avg_time": "19:00",
-      "sample_count": 20
+      "sample_count": 21
     },
     {
       "routeno": "급행9-3",
@@ -139,10 +139,10 @@
     {
       "routeno": "칠곡3",
       "slot_index": 7,
-      "min_time": "20:14",
+      "min_time": "20:13",
       "max_time": "20:22",
       "avg_time": "20:16",
-      "sample_count": 25
+      "sample_count": 26
     },
     {
       "routeno": "칠곡3",
@@ -165,8 +165,8 @@
       "slot_index": 9,
       "min_time": "21:27",
       "max_time": "21:41",
-      "avg_time": "21:35",
-      "sample_count": 25
+      "avg_time": "21:34",
+      "sample_count": 26
     }
   ],
   "dongmyeong": [
@@ -285,10 +285,10 @@
     {
       "routeno": "급행9-3",
       "slot_index": 5,
-      "min_time": "16:01",
+      "min_time": "16:00",
       "max_time": "16:04",
-      "avg_time": "16:03",
-      "sample_count": 13
+      "avg_time": "16:02",
+      "sample_count": 14
     },
     {
       "routeno": "칠곡3",
@@ -296,7 +296,7 @@
       "min_time": "16:11",
       "max_time": "16:14",
       "avg_time": "16:12",
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "routeno": "885",
@@ -336,7 +336,7 @@
       "min_time": "19:59",
       "max_time": "20:07",
       "avg_time": "20:03",
-      "sample_count": 18
+      "sample_count": 19
     },
     {
       "routeno": "칠곡3",
@@ -352,7 +352,7 @@
       "min_time": "21:23",
       "max_time": "21:28",
       "avg_time": "21:25",
-      "sample_count": 22
+      "sample_count": 23
     },
     {
       "routeno": "급행9-3",
