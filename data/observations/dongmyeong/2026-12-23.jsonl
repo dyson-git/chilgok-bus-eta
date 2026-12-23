@@ -180,3 +180,13 @@
 {"polled_at": "2026-12-23T20:55:30+09:00", "observations": [], "errors": []}
 {"polled_at": "2026-12-23T21:00:30+09:00", "observations": [], "errors": []}
 {"polled_at": "2026-12-23T21:05:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-23T21:10:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 13.883333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:15:30+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 7.833333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:20:31+09:00", "observations": [{"routeid": "DGB4090003011", "routeno": "칠곡3", "eta_min": 3.0833333333333335, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:25:31+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-23T21:30:30+09:00", "observations": [], "errors": []}
+{"polled_at": "2026-12-23T21:35:31+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 26.95, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:40:31+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 22.883333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:45:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 18.8, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:50:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 17.066666666666666, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
+{"polled_at": "2026-12-23T21:55:30+09:00", "observations": [{"routeid": "DGB1000009300", "routeno": "급행9-3", "eta_min": 11.383333333333333, "city_code": "22", "node_id": "DGB7181001900", "toward": true}], "errors": []}
