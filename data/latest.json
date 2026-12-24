@@ -1,24 +1,18 @@
 {
   "hakmyeong": {
-    "polled_at": "2026-12-24T20:05:31+09:00",
+    "polled_at": "2026-12-24T20:20:31+09:00",
     "observations": [
       {
         "routeid": "DGB4090003011",
         "routeno": "칠곡3",
-        "eta_min": 10.116666666666667
+        "eta_min": 0.48333333333333334
       }
     ],
     "errors": []
   },
   "dongmyeong": {
-    "polled_at": "2026-12-24T20:05:31+09:00",
-    "observations": [
-      {
-        "routeid": "DGB4090003011",
-        "routeno": "칠곡3",
-        "eta_min": 1.8666666666666667
-      }
-    ],
+    "polled_at": "2026-12-24T20:20:31+09:00",
+    "observations": [],
     "errors": []
   }
 }
