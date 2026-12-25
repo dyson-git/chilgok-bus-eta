@@ -1,18 +1,18 @@
 {
   "hakmyeong": {
-    "polled_at": "2026-12-25T13:05:30+09:00",
-    "observations": [
-      {
-        "routeid": "DGB1000009300",
-        "routeno": "급행9-3",
-        "eta_min": 20.95
-      }
-    ],
+    "polled_at": "2026-12-25T14:05:30+09:00",
+    "observations": [],
     "errors": []
   },
   "dongmyeong": {
-    "polled_at": "2026-12-25T13:05:30+09:00",
+    "polled_at": "2026-12-25T14:05:30+09:00",
     "observations": [],
-    "errors": []
+    "errors": [
+      {
+        "city_code": "37100",
+        "node_id": "GYB369001900",
+        "error": "The operation was aborted due to timeout"
+      }
+    ]
   }
 }
