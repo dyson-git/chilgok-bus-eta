@@ -7189,6 +7189,16 @@
         "arrival_time": "2026-12-26T07:54:14+09:00",
         "routeid": "DGB1000009300",
         "routeno": "급행9-3"
+      },
+      {
+        "arrival_time": "2026-12-26T09:43:58+09:00",
+        "routeid": "DGB4090003001",
+        "routeno": "칠곡3"
+      },
+      {
+        "arrival_time": "2026-12-26T09:53:50+09:00",
+        "routeid": "GMB88510",
+        "routeno": "885"
       }
     ]
   }
