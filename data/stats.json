@@ -251,6 +251,14 @@
       "sample_count": 18
     },
     {
+      "routeno": "885",
+      "slot_index": 3,
+      "min_time": "10:43",
+      "max_time": "10:43",
+      "avg_time": "10:43",
+      "sample_count": 1
+    },
+    {
       "routeno": "300",
       "slot_index": 2,
       "min_time": "11:04",
@@ -276,7 +284,7 @@
     },
     {
       "routeno": "885",
-      "slot_index": 3,
+      "slot_index": 4,
       "min_time": "12:53",
       "max_time": "13:03",
       "avg_time": "12:59",
@@ -316,7 +324,7 @@
     },
     {
       "routeno": "885",
-      "slot_index": 4,
+      "slot_index": 5,
       "min_time": "17:23",
       "max_time": "17:23",
       "avg_time": "17:23",
@@ -332,7 +340,7 @@
     },
     {
       "routeno": "885",
-      "slot_index": 5,
+      "slot_index": 6,
       "min_time": "18:23",
       "max_time": "18:33",
       "avg_time": "18:28",
