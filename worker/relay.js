@@ -54,7 +54,6 @@ const TAGO_URL = "https://apis.data.go.kr/1613000/ArvlInfoInqireService/getSttnA
 const LOC_URL = "https://apis.data.go.kr/1613000/BusLcInfoInqireService/getRouteAcctoBusLcList";
 
 const ATTEMPTS = 3;
-const LOC_ATTEMPTS = 2; // /loc 는 노선이 20개라 3번씩 시도하면 Workers 무료 한도(요청 1회당 외부 호출 50개)를 넘어 뒤쪽 노선이 통째로 실패한다
 const ATTEMPT_TIMEOUT_MS = 3500;
 const BACKOFF_MS = [250, 500];
 const RATE_BACKOFF_MS = 1000; // TAGO 23(초당 요청 제한): 0.25초 뒤엔 또 걸린다(2026-10-25 /loc 20개 전부 23) - 1초 쉬고 다시 묻는다
@@ -66,7 +65,9 @@ const FAIL_CACHE_TTL_S = 15; // 대부분 실패했을 때도 잠깐 들고 있�
 const FRESH_MIN_AGE_MS = 15000; // 새로고침 버튼(?fresh=1)은 캐시를 건너뛰되, 연타로 TAGO 429 가 나지 않게 15초 안의 사본은 재사용한다
 const CACHE_KEY = "https://chilgok-bus-relay.internal/all-cache-v1";
 const LOC_CACHE_TTL_S = 45; // /loc: 노선 20개를 한 번에 부르는 호출이라 TAGO 429(요청 제한)를 피하려고 길게 둔다
-const LOC_MAX_INFLIGHT = 3;
+const LOC_MAX_INFLIGHT = 6; // 3개씩이면 정상 속도(노선당 1~2초)여도 20개에 10초가 걸려 예산 9초를 넘었다(2026-12-29). Workers 동시 연결 한도도 6
+const LOC_CARRY_MS = 240000; // 못 받은 노선은 직전 위치를 4분까지 이어 준다(app.js LOC_CARRY_MS 와 같은 값)
+const LOC_LAST_KEY = "https://chilgok-bus-relay.internal/loc-last-v1";
 const LOC_CACHE_KEY = "https://chilgok-bus-relay.internal/loc-cache-v1";
 
 async function readCache(cache, key, fresh) {
@@ -96,7 +97,7 @@ function isGoodTago(body) {
 
 async function fetchTago(baseUrl, params, deadline, attempts = ATTEMPTS) {
   const q = new URLSearchParams(params);
-  let lastErr = "unknown";
+  let lastErr = "not asked (budget)"; // 시간 예산이 끝나 묻지도 못했다
   for (let i = 0; i < attempts; i++) {
     if (i > 0) {
       const wait = lastErr === "TAGO 23" ? RATE_BACKOFF_MS : BACKOFF_MS[i - 1];
@@ -122,14 +123,13 @@ function fetchNode(key, id, deadline) {
   return fetchTago(TAGO_URL, { serviceKey: key.trim(), cityCode: city, nodeId: node, numOfRows: "100", _type: "json" }, deadline);
 }
 
-function fetchRoute(key, id, deadline) {
+function fetchRoute(key, id, deadline, attempts) {
   const [city, routeId] = id.split(":");
-  return fetchTago(LOC_URL, { serviceKey: key.trim(), cityCode: city, routeId, numOfRows: "100", _type: "json" }, deadline, LOC_ATTEMPTS);
+  return fetchTago(LOC_URL, { serviceKey: key.trim(), cityCode: city, routeId, numOfRows: "100", _type: "json" }, deadline, attempts);
 }
 
 // 동시에 MAX_INFLIGHT 개까지만 TAGO 로 보낸다 (버스트에 게이트웨이가 약함).
-async function fetchMany(ids, fetchOne, inflight = MAX_INFLIGHT) {
-  const deadline = Date.now() + BUDGET_MS;
+async function fetchMany(ids, fetchOne, inflight = MAX_INFLIGHT, deadline = Date.now() + BUDGET_MS) {
   const results = {};
   let next = 0;
   async function worker() {
@@ -147,7 +147,39 @@ async function fetchMany(ids, fetchOne, inflight = MAX_INFLIGHT) {
 }
 
 const fetchAllNodes = (key) => fetchMany([...ALLOWED_NODES], (id, dl) => fetchNode(key, id, dl));
-const fetchAllRoutes = (key) => fetchMany([...ALLOWED_ROUTES], (id, dl) => fetchRoute(key, id, dl), LOC_MAX_INFLIGHT);
+
+// 위치: 20개를 한 번씩 먼저 묻고, 남은 시간에 실패한 것만 한 번 더 묻는다(외부 호출 최대 40개 - Workers 무료 한도 50개 안).
+// TAGO 는 간헐적으로 5초씩 끌다 오류 99 를 준다. 그 자리에서 다시 물으면 뒤쪽 노선은 묻지도 못하고 예산이 끝난다(2026-12-29 20개 전부 실패).
+// last = {노선: {at, body}} 직전에 받은 위치. 못 받았던 노선, 오래된 노선부터 물어 매번 같은 노선이 빠지지 않게 한다.
+async function fetchAllRoutes(key, last = {}) {
+  const deadline = Date.now() + BUDGET_MS;
+  const at = (id) => (last[id] ? last[id].at : 0);
+  const once = (id, dl) => fetchRoute(key, id, dl, 1);
+  const results = await fetchMany([...ALLOWED_ROUTES].sort((a, b) => at(a) - at(b)), once, LOC_MAX_INFLIGHT, deadline);
+  const failed = Object.keys(results).filter((id) => !results[id].ok);
+  const wait = failed.some((id) => results[id].error === "TAGO 23") ? RATE_BACKOFF_MS : BACKOFF_MS[0];
+  if (!failed.length || Date.now() + wait >= deadline) return results;
+  await sleep(wait);
+  const again = await fetchMany(failed, once, LOC_MAX_INFLIGHT, deadline);
+  for (const id of failed) if (again[id].ok) results[id] = again[id];
+  return results;
+}
+
+// 못 받은 노선에 직전 위치를 붙인다. 실제 받은 시각(at)을 같이 줘서 화면이 새로 받은 값으로 여기지 않게 한다.
+function carryLoc(results, last, now) {
+  const merged = {}, kept = {};
+  for (const id of Object.keys(results)) {
+    const r = results[id], old = last[id];
+    if (r.ok) { merged[id] = r; kept[id] = { at: now, body: r.body }; }
+    else if (old && now - old.at <= LOC_CARRY_MS) { merged[id] = { ok: true, at: new Date(old.at).toISOString(), body: old.body }; kept[id] = old; }
+    else merged[id] = r;
+  }
+  return { results: merged, last: kept };
+}
+
+async function readLastLoc(cache) {
+  try { const hit = await cache.match(LOC_LAST_KEY); return hit ? await hit.json() : {}; } catch (e) { return {}; }
+}
 
 // ---- 클라우드 수집 (2026-10-24): PC 를 꺼도 시간표 기록이 이어지게 ----
 // 수집 한 번 = KV 키 하나 "obs:<한국 YYYY-MM-DDTHH>:<분>"(읽고 고쳐 쓰지 않아 겹쳐 돌아도 안 잃는다), 7일 뒤 자동 삭제.
@@ -298,9 +330,12 @@ export default {
       const cache = caches.default;
       const hit = await readCache(cache, LOC_CACHE_KEY, url.searchParams.get("fresh") === "1");
       if (hit) return new Response(hit, { status: 200, headers: { ...jsonHeaders, "X-Relay-Cache": "hit" } });
-      const results = await fetchAllRoutes(env.TAGO_SERVICE_KEY);
-      const okCount = Object.values(results).filter((r) => r.ok).length;
-      const text = JSON.stringify({ fetched_at: new Date().toISOString(), results });
+      const last = await readLastLoc(cache);
+      const results = await fetchAllRoutes(env.TAGO_SERVICE_KEY, last);
+      const okCount = Object.values(results).filter((r) => r.ok).length; // 이어 준 위치는 성공으로 치지 않는다(캐시를 짧게)
+      const now = Date.now(), carried = carryLoc(results, last, now);
+      const text = JSON.stringify({ fetched_at: new Date(now).toISOString(), results: carried.results });
+      ctx.waitUntil(cache.put(LOC_LAST_KEY, new Response(JSON.stringify(carried.last), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + LOC_CARRY_MS / 1000 } })));
       const ttl = cacheTtl(okCount, ALLOWED_ROUTES.size, LOC_CACHE_TTL_S);
       ctx.waitUntil(cache.put(LOC_CACHE_KEY, new Response(text, { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + ttl } })));
       return new Response(text, { status: 200, headers: { ...jsonHeaders, "X-Relay-Cache": "miss" } });

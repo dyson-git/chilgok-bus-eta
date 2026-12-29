@@ -69,7 +69,10 @@ def test_worker_stays_under_cloudflare_subrequest_limit():
     TAGO 가 오류를 내서 재시도가 몰려도 이 곱이 50 을 넘으면 뒤쪽 노선이 'Too many subrequests' 로 통째로 실패한다."""
     js = (Path(__file__).resolve().parents[1] / "worker" / "relay.js").read_text(encoding="utf-8")
     attempts = int(re.search(r"const ATTEMPTS = (\d+);", js).group(1))
-    loc_attempts = int(re.search(r"const LOC_ATTEMPTS = (\d+);", js).group(1))
+    body = js.split("async function fetchAllRoutes(")[1].split("\n}\n")[0]
+    assert "fetchRoute(key, id, dl, 1)" in body      # 한 바퀴에 노선당 한 번
+    loc_attempts = body.count("await fetchMany(")    # 바퀴 수
+    assert loc_attempts == 2
     routes = {(t["city_code"], t["routeid"]) for d in _load()["directions"].values() for t in d["tracked"]}
     nodes = {(r["city_code"], r["node_id"]) for d in _load()["directions"].values() for r in d["registrations"]}
     assert len(routes) * loc_attempts <= 50

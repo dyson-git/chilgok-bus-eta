@@ -109,7 +109,13 @@ function mergeLastLoc(byRoute, last, now, maxAgeMs) {
   var merged = {}, carried = 0;
   Object.keys(byRoute).forEach(function (k) {
     var e = byRoute[k];
-    if (e && e.ok) { merged[k] = e; last[k] = { list: e.list, at: now }; } else { merged[k] = e || { ok: false }; }
+    // 중계가 이어 준 위치(age)보다 이 기기가 나중에 받은 위치가 있으면 그걸 쓴다
+    if (e && e.ok && e.age && last[k] && last[k].at > now - e.age) merged[k] = { ok: false };
+    else if (e && e.ok) {
+      merged[k] = e.age ? { ok: true, list: e.list, carried: true } : e;
+      if (e.age) carried++;
+      last[k] = { list: e.list, at: now - (e.age || 0) };
+    } else { merged[k] = e || { ok: false }; }
   });
   Object.keys(last).forEach(function (k) {
     if (merged[k] && merged[k].ok) return;
@@ -276,14 +282,16 @@ function parseBusLocations(data) {
   }).filter(function (b) { return isFinite(b.nodeord); });
 }
 
-// /loc 응답 -> { "city:routeid": {ok:true, list:[...]} | {ok:false} }
+// /loc 응답 -> { "city:routeid": {ok:true, list:[...], age?} | {ok:false} }. age = 중계가 이어 준 직전 위치의 나이(ms)
 function parseLocResponse(resp) {
   var byRoute = {};
   var results = (resp && resp.results) || {};
   Object.keys(results).forEach(function (k) {
     var r = results[k];
     if (!r || !r.ok) { byRoute[k] = { ok: false }; return; }
-    try { byRoute[k] = { ok: true, list: parseBusLocations(r.body) }; } catch (e) { byRoute[k] = { ok: false }; }
+    try { byRoute[k] = { ok: true, list: parseBusLocations(r.body) }; } catch (e) { byRoute[k] = { ok: false }; return; }
+    var age = r.at ? Date.parse(resp.fetched_at) - Date.parse(r.at) : 0;
+    if (age > 0) byRoute[k].age = age;
   });
   return byRoute;
 }

@@ -134,6 +134,38 @@ window.onerror = function (m, s, l) { document.getElementById("out").textContent
      [d10, d15.length, dNight.length, dNoTok.length],
      [[["https://api.github.com/repos/dyson-git/chilgok-bus-eta/actions/workflows/import.yml/dispatches", "POST", "main"]], 0, 0, 0]);
 
+  // /loc (2026-12-29): TAGO 가 간헐적으로 5초 끌다 오류 99 를 줄 때 뒤쪽 노선은 묻지도 못하고 전부 실패하던 문제
+  var ROUTES = [...ALLOWED_ROUTES], good = { response: { header: { resultCode: "00" }, body: { items: "" } } };
+  async function locRun(isBad, last) {
+    var asked = [], live = 0, peak = 0, f0 = window.fetch;
+    window.fetch = async function (u) {
+      var p = new URL(u).searchParams, id = p.get("cityCode") + ":" + p.get("routeId");
+      asked.push(id); live++; peak = Math.max(peak, live);
+      await new Promise(function (r) { setTimeout(r, 5); });
+      live--;
+      var n = asked.filter(function (x) { return x === id; }).length;
+      return { json: async function () { return isBad(id, n) ? { response: { header: { resultCode: "99" } } } : good; } };
+    };
+    try { return { results: await fetchAllRoutes("k", last || {}), asked: asked, peak: peak, max: function () { return peak; } }; }
+    finally { window.fetch = f0; }
+  }
+  var l1 = await locRun(function (id, n) { return n === 1 && ROUTES.indexOf(id) < 5; });
+  eq("/loc: 모든 노선을 한 번씩 먼저 묻고, 실패한 노선만 그 뒤에 다시 묻는다",
+     [new Set(l1.asked.slice(0, 20)).size, l1.asked.slice(20).sort(), Object.values(l1.results).every(function (r) { return r.ok; }), l1.max() <= 6],
+     [20, ROUTES.slice(0, 5).sort(), true, true]);
+  var l3 = await locRun(function () { return true; });
+  eq("/loc: 전부 실패해도 노선당 두 번까지만 묻는다(외부 호출 40개)", [l3.asked.length, Object.values(l3.results).some(function (r) { return r.ok; })], [40, false]);
+  var seen = {}; ROUTES.forEach(function (id, i) { if (i !== 17) seen[id] = { at: 1000 + i, body: good }; });
+  var l2 = await locRun(function () { return false; }, seen);
+  eq("/loc: 지난번에 못 받은 노선, 그다음 오래된 노선부터 묻는다", l2.asked.slice(0, 3), [ROUTES[17], ROUTES[0], ROUTES[1]]);
+  var NOW = Date.parse("2026-12-29T01:00:00Z"), A = ROUTES[0], B = ROUTES[1], C = ROUTES[2];
+  var lastM = {}; lastM[B] = { at: NOW - 60000, body: good }; lastM[C] = { at: NOW - 241000, body: good };
+  var resM = {}; resM[A] = { ok: true, body: good }; resM[B] = { ok: false, error: "TAGO 99" }; resM[C] = { ok: false, error: "TAGO 99" };
+  var cm = carryLoc(resM, lastM, NOW);
+  eq("/loc: 못 받은 노선은 4분 안의 직전 위치를 받은 시각과 함께 준다, 더 오래되면 실패 그대로",
+     [cm.results[A].at, cm.results[B].ok, cm.results[B].at, cm.results[C], Object.keys(cm.last).sort()],
+     [undefined, true, new Date(NOW - 60000).toISOString(), { ok: false, error: "TAGO 99" }, [A, B].sort()]);
+
   out.push(fails ? "=== " + fails + " FAILED" : "=== ALL PASSED");
   document.getElementById("out").textContent = out.join("\n");
 })().catch(function (e) { document.getElementById("out").textContent = "ERROR " + e; });

@@ -239,6 +239,11 @@ window.onerror = function (m, s, l) { document.getElementById("out").textContent
   var last = {};
   var m1 = mergeLastLoc({ "22:A": { ok: true, list: [{ vehicleno: "V1", nodenm: "x", nodeord: 5 }] }, "22:B": { ok: false } }, last, 1000, 240000);
   eq("처음엔 실패한 노선은 실패 그대로, 성공한 노선은 기억", [m1.carried, m1.byRoute["22:B"].ok, m1.byRoute["22:A"].ok, Object.keys(last)], [0, false, true, ["22:A"]]);
+  // 중계가 직전 위치를 대신 준 노선(at 있음): 실제 받은 시각부터 4분을 센다(받은 지 얼마 안 된 것처럼 다시 4분을 늘리지 않는다)
+  var pl = parseLocResponse({ fetched_at: "2026-12-29T01:03:00Z", results: { "22:Z": { ok: true, at: "2026-12-29T01:00:00Z", body: body(null) } } });
+  var lz = {}, z1 = mergeLastLoc(pl, lz, 1000000, 240000);
+  eq("중계가 이어 준 위치는 원래 나이를 지킨다", [pl["22:Z"].age, z1.carried, z1.byRoute["22:Z"].ok, lz["22:Z"].at, mergeLastLoc({}, lz, 1000000 + 61000, 240000).carried],
+     [180000, 1, true, 820000, 0]);
   var m2 = mergeLastLoc({ "22:A": { ok: false }, "22:B": { ok: false } }, last, 61000, 240000);
   eq("1분 뒤 A 가 실패하면 직전 위치를 이어 쓴다(carried 표시)", [m2.carried, m2.byRoute["22:A"].ok, m2.byRoute["22:A"].carried, m2.byRoute["22:A"].list[0].vehicleno, m2.byRoute["22:B"].ok], [1, true, true, "V1", false]);
   var m3 = mergeLastLoc({}, last, 1000 + 240001, 240000);
